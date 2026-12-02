@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Osta">
+  <defs><clipPath id="c"><rect width="1024" height="1024" rx="232"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="1024" height="1024" fill="#0E5A47"/>
+    <polygon points="744.1,586.0 512.0,720.0 279.9,586.0 279.9,318.0 512.0,184.0 744.1,318.0" fill="#F5F1E8"/>
+    <circle cx="512" cy="452" r="112" fill="#0E5A47"/>
+    <rect x="0" y="806" width="1024" height="88" fill="#E8601C"/>
+  </g>
+</svg>
