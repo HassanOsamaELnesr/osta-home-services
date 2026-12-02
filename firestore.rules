@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    // Catalogue: readable by signed-in customers. Writes come from the admin
+    // console / pro app. (The first app launch may seed an empty project; lock
+    // this down to admins once seeded.)
+    match /pros/{proId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && !exists(/databases/$(database)/documents/pros/$(proId));
+      match /reviews/{reviewId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.rating is int
+          && request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      }
+    }
+
+    // Bookings belong to the customer who made them.
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'requested';
+      // Customers may only cancel or add a rating; status progress is set by pros/admin.
+      allow update: if signedIn() && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'rating'])
+        && (request.resource.data.status == resource.data.status
+            || request.resource.data.status == 'cancelled');
+    }
+
+    // Slot locks prevent double booking.
+    match /slots/{slotId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow delete: if signedIn()
+        && get(/databases/$(database)/documents/bookings/$(resource.data.bookingId)).data.userId == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      match /addresses/{addressId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+  }
+}

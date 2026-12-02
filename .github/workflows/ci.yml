@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Format · analyze · test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Bootstrap platforms
+        run: ./tool/bootstrap.sh
+      - name: Format
+        run: |
+          dart format lib test
+          if ! git diff --quiet -- lib test; then
+            if [ "${{ github.event_name }}" = "push" ]; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add lib test && git commit -m "style: dart format [skip ci]"
+              git push
+            else
+              echo "::error::Run 'dart format lib test'"; exit 1
+            fi
+          fi
+          dart format --output=none --set-exit-if-changed lib test
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        run: flutter test --exclude-tags screenshots
+
+  screenshots:
+    name: Screenshots & README gallery
+    needs: quality
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: ./tool/bootstrap.sh
+      - name: Render every key screen
+        run: flutter test --tags screenshots --update-goldens
+      - name: Frame and build gallery + GIF
+        run: |
+          pip install --quiet pillow
+          python3 tool/frame_screenshots.py test/screenshots docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            test/screenshots
+            docs
+      - name: Commit updated screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || (git commit -m "docs: refresh screenshots [skip ci]" && git pull --rebase && git push)
