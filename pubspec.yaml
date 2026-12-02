@@ -1,0 +1,68 @@
+name: osta
+description: "Osta — book vetted plumbers, electricians and cleaners. Bilingual (AR/EN) home-services marketplace by Elevate."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  shared_preferences: ^2.3.2
+  firebase_core: ">=3.6.0 <6.0.0"
+  firebase_auth: ">=5.3.0 <8.0.0"
+  cloud_firestore: ">=5.4.0 <8.0.0"
+  firebase_messaging: ">=15.1.0 <18.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ">=4.0.0 <7.0.0"
+  flutter_launcher_icons: ">=0.14.1 <1.0.0"
+  flutter_native_splash: ">=2.4.1 <3.0.0"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+  fonts:
+    - family: Plex
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/brand/icon_full.png"
+  adaptive_icon_background: "#0E5A47"
+  adaptive_icon_foreground: "assets/brand/icon_foreground.png"
+  web:
+    generate: true
+    image_path: "assets/brand/icon.png"
+    background_color: "#F5F1E8"
+    theme_color: "#0E5A47"
+
+flutter_native_splash:
+  color: "#F5F1E8"
+  image: assets/brand/splash_logo.png
+  color_dark: "#0D1412"
+  android_12:
+    color: "#F5F1E8"
+    color_dark: "#0D1412"
+    image: assets/brand/icon_foreground.png
+  web: true

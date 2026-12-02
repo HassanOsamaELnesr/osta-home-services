@@ -1,0 +1,3 @@
+tags:
+  screenshots:
+    description: Renders PNG screenshots of every key screen (run with --update-goldens).

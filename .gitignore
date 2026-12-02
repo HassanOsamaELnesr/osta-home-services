@@ -1,0 +1,38 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Generated native runners (see tool/bootstrap.sh)
+/android/
+/ios/
+/linux/
+/macos/
+/windows/
+/web/icons/
+/web/manifest.json
+/web/splash/
+.metadata
+
+# Secrets / local config
+config/firebase.json
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+key.properties
+
+# Functions
+functions/node_modules/
+
+# Test output
+test/failures/
+test/screenshots/
