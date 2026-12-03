@@ -131,8 +131,8 @@ abstract final class AppTheme {
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: SharedAxisPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: SharedAxisPageTransitionsBuilder(),
+          TargetPlatform.macOS: SharedAxisPageTransitionsBuilder(),
           TargetPlatform.linux: SharedAxisPageTransitionsBuilder(),
           TargetPlatform.windows: SharedAxisPageTransitionsBuilder(),
           TargetPlatform.fuchsia: SharedAxisPageTransitionsBuilder(),
