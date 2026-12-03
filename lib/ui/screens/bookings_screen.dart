@@ -43,7 +43,8 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: Space.gutter),
               child: _Segmented(
                 labels: [t.upcoming, t.past],
                 index: _tab,
@@ -54,11 +55,13 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
             Expanded(
               child: async.when(
                 loading: () => const SingleChildScrollView(
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                  padding:
+                      EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
                   child: SkeletonList(count: 3),
                 ),
-                error: (_, __) =>
-                    Center(child: ErrorState(onRetry: () => ref.invalidate(bookingsProvider))),
+                error: (_, __) => Center(
+                    child: ErrorState(
+                        onRetry: () => ref.invalidate(bookingsProvider))),
                 data: (all) {
                   final upcoming = all.where((b) => b.status.isActive).toList()
                     ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
@@ -91,14 +94,15 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           Space.gutter, 0, Space.gutter, Space.xxl),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: Space.md),
+                      separatorBuilder: (_, __) =>
+                          const SizedBox(height: Space.md),
                       itemBuilder: (context, i) => FadeSlideIn(
                         index: i,
                         child: BookingCard(
                           booking: list[i],
                           now: now,
-                          onTap: () => pushScreen<void>(
-                              context, BookingDetailScreen(bookingId: list[i].id)),
+                          onTap: () => pushScreen<void>(context,
+                              BookingDetailScreen(bookingId: list[i].id)),
                         ),
                       ),
                     ),
@@ -114,7 +118,8 @@ class _BookingsScreenState extends ConsumerState<BookingsScreen> {
 }
 
 class _Segmented extends StatelessWidget {
-  const _Segmented({required this.labels, required this.index, required this.onChanged});
+  const _Segmented(
+      {required this.labels, required this.index, required this.onChanged});
 
   final List<String> labels;
   final int index;
@@ -142,7 +147,12 @@ class _Segmented extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: c.surface,
                   borderRadius: Radii.pillAll,
-                  boxShadow: [BoxShadow(color: c.shadow, blurRadius: 8, offset: const Offset(0, 2))],
+                  boxShadow: [
+                    BoxShadow(
+                        color: c.shadow,
+                        blurRadius: 8,
+                        offset: const Offset(0, 2))
+                  ],
                 ),
               ),
             ),

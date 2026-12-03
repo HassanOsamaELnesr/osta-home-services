@@ -17,7 +17,8 @@ class BookingSuccessScreen extends ConsumerStatefulWidget {
   final Booking booking;
 
   @override
-  ConsumerState<BookingSuccessScreen> createState() => _BookingSuccessScreenState();
+  ConsumerState<BookingSuccessScreen> createState() =>
+      _BookingSuccessScreenState();
 }
 
 class _BookingSuccessScreenState extends ConsumerState<BookingSuccessScreen>
@@ -76,7 +77,8 @@ class _BookingSuccessScreenState extends ConsumerState<BookingSuccessScreen>
                 ),
                 const SizedBox(height: Space.xl),
                 Text(t.bookedTitle,
-                    textAlign: TextAlign.center, style: context.text.displaySmall),
+                    textAlign: TextAlign.center,
+                    style: context.text.displaySmall),
                 const SizedBox(height: Space.md),
                 Text(
                   t.bookedBody(b.localProName(t.ar), t.whenLine(b, now)),
@@ -90,7 +92,8 @@ class _BookingSuccessScreenState extends ConsumerState<BookingSuccessScreen>
                   icon: Icons.near_me_rounded,
                   onPressed: () {
                     ref.read(shellTabProvider.notifier).state = 1;
-                    Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
+                    Navigator.of(context)
+                        .pushReplacement(MaterialPageRoute<void>(
                       builder: (_) => BookingDetailScreen(bookingId: b.id),
                     ));
                   },
@@ -155,7 +158,8 @@ class _CheckPainter extends CustomPainter {
     final tw = r * 0.9 * pop;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: center + Offset(0, r * 0.78), width: tw, height: 8),
+        Rect.fromCenter(
+            center: center + Offset(0, r * 0.78), width: tw, height: 8),
         const Radius.circular(4),
       ),
       Paint()..color = tape,

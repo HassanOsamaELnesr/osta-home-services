@@ -16,7 +16,8 @@ DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 /// The next [count] bookable days starting today.
 List<DateTime> upcomingDays(DateTime now, {int count = 14}) {
   final start = dateOnly(now);
-  return List.generate(count, (i) => DateTime(start.year, start.month, start.day + i));
+  return List.generate(
+      count, (i) => DateTime(start.year, start.month, start.day + i));
 }
 
 /// Upfront estimate for a service.

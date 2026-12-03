@@ -79,7 +79,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           minimumSize: const Size(48, 48),
                           foregroundColor: c.inkMuted,
                         ),
-                        child: Text(t.skip, style: context.text.labelLarge!.copyWith(color: c.inkMuted)),
+                        child: Text(t.skip,
+                            style: context.text.labelLarge!
+                                .copyWith(color: c.inkMuted)),
                       ),
                     ),
                   ],
@@ -103,7 +105,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           const SizedBox(height: Space.xxl),
                           Semantics(
                             header: true,
-                            child: Text(p.$1, style: context.text.headlineMedium),
+                            child:
+                                Text(p.$1, style: context.text.headlineMedium),
                           ),
                           const SizedBox(height: Space.md),
                           Text(
@@ -184,7 +187,8 @@ class _Art extends StatelessWidget {
             borderRadius: Radii.mdAll,
             border: Border.all(color: c.line),
             boxShadow: [
-              BoxShadow(color: c.shadow, blurRadius: 24, offset: const Offset(0, 8)),
+              BoxShadow(
+                  color: c.shadow, blurRadius: 24, offset: const Offset(0, 8)),
             ],
           ),
           child: child,
@@ -213,7 +217,8 @@ class _Art extends StatelessWidget {
             decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
           ),
           const SizedBox(width: 8),
-          Text(t.status(BookingStatus.onTheWay), style: context.text.titleSmall),
+          Text(t.status(BookingStatus.onTheWay),
+              style: context.text.titleSmall),
         ]),
     };
 
@@ -236,7 +241,9 @@ class _Art extends StatelessWidget {
               start: 0,
               end: 0,
               bottom: s * 0.14,
-              child: Container(height: s * 0.06, color: c.accent.withValues(alpha: kind == 1 ? 0.9 : 0.85)),
+              child: Container(
+                  height: s * 0.06,
+                  color: c.accent.withValues(alpha: kind == 1 ? 0.9 : 0.85)),
             ),
             Center(
               child: Container(

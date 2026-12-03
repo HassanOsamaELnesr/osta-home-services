@@ -294,8 +294,8 @@ class Booking {
 
   DateTime get startsAt {
     final parts = slot.split(':');
-    return DateTime(day.year, day.month, day.day, int.parse(parts[0]),
-        int.parse(parts[1]));
+    return DateTime(
+        day.year, day.month, day.day, int.parse(parts[0]), int.parse(parts[1]));
   }
 
   Booking copyWith({BookingStatus? status, int? rating}) => Booking(

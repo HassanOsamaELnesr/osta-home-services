@@ -67,7 +67,8 @@ class SettingsNotifier extends Notifier<Settings> {
           (deviceLocale?.languageCode == 'ar' ? 'ar' : 'en');
       return Settings(
         locale: Locale(code),
-        themeMode: ThemeMode.values[p.getInt(_kTheme) ?? ThemeMode.system.index],
+        themeMode:
+            ThemeMode.values[p.getInt(_kTheme) ?? ThemeMode.system.index],
         onboarded: p.getBool(_kOnboarded) ?? false,
         pushEnabled: p.getBool(_kPush) ?? true,
       );
@@ -130,7 +131,8 @@ final reviewsProvider = FutureProvider.family<List<Review>, String>((ref, id) {
   return ref.watch(repositoryProvider).fetchReviews(id);
 });
 
-final takenSlotsProvider = FutureProvider.family<Set<String>, String>((ref, id) {
+final takenSlotsProvider =
+    FutureProvider.family<Set<String>, String>((ref, id) {
   return ref.watch(repositoryProvider).takenSlots(id);
 });
 

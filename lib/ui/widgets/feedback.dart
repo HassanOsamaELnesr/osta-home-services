@@ -86,7 +86,8 @@ class SkeletonBox extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: width,
         height: height,
-        decoration: BoxDecoration(color: context.osta.sunken, borderRadius: radius),
+        decoration:
+            BoxDecoration(color: context.osta.sunken, borderRadius: radius),
       );
 }
 
@@ -107,7 +108,8 @@ class ProCardSkeleton extends StatelessWidget {
               children: [
                 const SkeletonBox(width: 140, height: 14),
                 const SizedBox(height: Space.sm),
-                SkeletonBox(width: MediaQuery.sizeOf(context).width * .3, height: 12),
+                SkeletonBox(
+                    width: MediaQuery.sizeOf(context).width * .3, height: 12),
                 const SizedBox(height: Space.sm),
                 const SkeletonBox(width: 90, height: 12),
               ],
@@ -192,7 +194,8 @@ class EmptyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Space.xl),
-          Text(title, textAlign: TextAlign.center, style: context.text.titleLarge),
+          Text(title,
+              textAlign: TextAlign.center, style: context.text.titleLarge),
           const SizedBox(height: Space.sm),
           Text(
             body,

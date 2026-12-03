@@ -37,8 +37,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     // Start on the first day that still has an open slot.
     final days = upcomingDays(now);
     _day = days.firstWhere(
-      (d) => kDailySlots.any((s) => isSlotAvailable(
-          proId: widget.pro.id, day: d, slot: s, now: now)),
+      (d) => kDailySlots.any((s) =>
+          isSlotAvailable(proId: widget.pro.id, day: d, slot: s, now: now)),
       orElse: () => days[1],
     );
   }
@@ -99,7 +99,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
       builder: (_) => const _AddressSheet(),
     );
     if (result == null || !mounted) return;
-    final a = await ref.read(repositoryProvider).addAddress(user.uid, result.$1, result.$2);
+    final a = await ref
+        .read(repositoryProvider)
+        .addAddress(user.uid, result.$1, result.$2);
     if (!mounted) return;
     ref.invalidate(addressesProvider);
     setState(() => _address = a.line);
@@ -110,7 +112,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     final t = L10n.of(context);
     final c = context.osta;
     final now = ref.watch(clockProvider)();
-    final taken = ref.watch(takenSlotsProvider(widget.pro.id)).valueOrNull ?? const <String>{};
+    final taken = ref.watch(takenSlotsProvider(widget.pro.id)).valueOrNull ??
+        const <String>{};
     final addresses = ref.watch(addressesProvider);
     final quote = quoteFor(_service);
     final days = upcomingDays(now);
@@ -133,7 +136,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                   padding: const EdgeInsetsDirectional.only(bottom: Space.xxl),
                   children: [
                     Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: Space.gutter),
                       child: Row(
                         children: [
                           ProAvatar(pro: widget.pro, size: 44),
@@ -142,7 +146,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(widget.pro.localName(t.ar), style: context.text.titleMedium),
+                                Text(widget.pro.localName(t.ar),
+                                    style: context.text.titleMedium),
                                 RatingLine(pro: widget.pro),
                               ],
                             ),
@@ -152,12 +157,14 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     ),
                     _Step(number: 1, title: t.stepService),
                     Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: Space.gutter),
                       child: Column(
                         children: [
                           for (final s in widget.pro.services)
                             Padding(
-                              padding: const EdgeInsetsDirectional.only(bottom: Space.sm),
+                              padding: const EdgeInsetsDirectional.only(
+                                  bottom: Space.sm),
                               child: _ServiceOption(
                                 service: s,
                                 selected: s.id == _service.id,
@@ -179,7 +186,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     ),
                     const SizedBox(height: Space.md),
                     Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: Space.gutter),
                       child: SlotGrid(
                         slots: kDailySlots,
                         isAvailable: available,
@@ -189,18 +197,22 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     ),
                     _Step(number: 3, title: t.stepWhere),
                     Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: Space.gutter),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (saved.isEmpty && !addresses.isLoading)
                             Padding(
-                              padding: const EdgeInsetsDirectional.only(bottom: Space.sm),
-                              child: Text(t.noAddresses, style: context.text.bodySmall),
+                              padding: const EdgeInsetsDirectional.only(
+                                  bottom: Space.sm),
+                              child: Text(t.noAddresses,
+                                  style: context.text.bodySmall),
                             ),
                           for (final a in saved)
                             Padding(
-                              padding: const EdgeInsetsDirectional.only(bottom: Space.sm),
+                              padding: const EdgeInsetsDirectional.only(
+                                  bottom: Space.sm),
                               child: _AddressOption(
                                 title: t.addressName(a),
                                 line: a.line,
@@ -230,7 +242,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     ),
                     const SizedBox(height: Space.section),
                     Padding(
-                      padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: Space.gutter),
                       child: _QuoteCard(quote: quote),
                     ),
                   ],
@@ -249,7 +262,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
           top: false,
           child: ContentWidth(
             child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, Space.md, Space.gutter, Space.md),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                  Space.gutter, Space.md, Space.gutter, Space.md),
               child: Row(
                 children: [
                   Expanded(
@@ -265,7 +279,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: context.text.bodySmall,
                         ),
-                        Text(t.money(quote.total), style: context.text.titleLarge),
+                        Text(t.money(quote.total),
+                            style: context.text.titleLarge),
                       ],
                     ),
                   ),
@@ -274,7 +289,8 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     label: t.confirmBooking,
                     expand: false,
                     loading: _busy,
-                    onPressed: _slot != null && _address != null ? _confirm : null,
+                    onPressed:
+                        _slot != null && _address != null ? _confirm : null,
                   ),
                 ],
               ),
@@ -296,7 +312,8 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.osta;
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, Space.section, Space.gutter, Space.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.gutter, Space.section, Space.gutter, Space.md),
       child: Row(
         children: [
           Container(
@@ -305,7 +322,8 @@ class _Step extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(color: c.ink, shape: BoxShape.circle),
             child: Text('$number',
-                style: context.text.labelMedium!.copyWith(color: c.canvas, height: 1)),
+                style: context.text.labelMedium!
+                    .copyWith(color: c.canvas, height: 1)),
           ),
           const SizedBox(width: Space.sm + 2),
           Expanded(
@@ -334,14 +352,16 @@ class _Radio extends StatelessWidget {
       height: 22,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: selected ? c.brand : c.line, width: selected ? 7 : 2),
+        border: Border.all(
+            color: selected ? c.brand : c.line, width: selected ? 7 : 2),
       ),
     );
   }
 }
 
 class _ServiceOption extends StatelessWidget {
-  const _ServiceOption({required this.service, required this.selected, required this.onTap});
+  const _ServiceOption(
+      {required this.service, required this.selected, required this.onTap});
 
   final ProService service;
   final bool selected;
@@ -356,8 +376,11 @@ class _ServiceOption extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       child: OstaCard(
         onTap: onTap,
-        semanticLabel: '${service.localTitle(t.ar)}, ${t.fromPrice(service.fromPrice)}',
-        color: selected ? c.brandSoft.withValues(alpha: c.isDark ? 0.6 : 0.5) : null,
+        semanticLabel:
+            '${service.localTitle(t.ar)}, ${t.fromPrice(service.fromPrice)}',
+        color: selected
+            ? c.brandSoft.withValues(alpha: c.isDark ? 0.6 : 0.5)
+            : null,
         borderColor: selected ? c.brand : null,
         padding: const EdgeInsetsDirectional.all(Space.md + 2),
         child: Row(
@@ -368,12 +391,15 @@ class _ServiceOption extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(service.localTitle(t.ar), style: context.text.titleSmall),
-                  Text(t.durationLabel(service.durationMin), style: context.text.bodySmall),
+                  Text(service.localTitle(t.ar),
+                      style: context.text.titleSmall),
+                  Text(t.durationLabel(service.durationMin),
+                      style: context.text.bodySmall),
                 ],
               ),
             ),
-            Text(t.fromPrice(service.fromPrice), style: context.text.labelLarge),
+            Text(t.fromPrice(service.fromPrice),
+                style: context.text.labelLarge),
           ],
         ),
       ),
@@ -404,7 +430,9 @@ class _AddressOption extends StatelessWidget {
         onTap: onTap,
         semanticLabel: '$title, $line',
         borderColor: selected ? c.brand : null,
-        color: selected ? c.brandSoft.withValues(alpha: c.isDark ? 0.6 : 0.5) : null,
+        color: selected
+            ? c.brandSoft.withValues(alpha: c.isDark ? 0.6 : 0.5)
+            : null,
         padding: const EdgeInsetsDirectional.all(Space.md + 2),
         child: Row(
           children: [
@@ -451,7 +479,9 @@ class _QuoteCard extends StatelessWidget {
                         : context.text.bodyMedium!.copyWith(color: c.inkMuted)),
               ),
               Text(t.money(value),
-                  style: strong ? context.text.titleMedium : context.text.bodyMedium),
+                  style: strong
+                      ? context.text.titleMedium
+                      : context.text.bodyMedium),
             ],
           ),
         );
@@ -533,8 +563,8 @@ class _AddressSheetState extends State<_AddressSheet> {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-          Space.gutter, 0, Space.gutter, MediaQuery.viewInsetsOf(context).bottom + Space.xl),
+      padding: EdgeInsetsDirectional.fromSTEB(Space.gutter, 0, Space.gutter,
+          MediaQuery.viewInsetsOf(context).bottom + Space.xl),
       child: Form(
         key: _form,
         child: Column(
@@ -552,7 +582,8 @@ class _AddressSheetState extends State<_AddressSheet> {
             const SizedBox(height: Space.md),
             TextFormField(
               controller: _line,
-              decoration: ostaInput(context, label: t.addressLine, icon: Icons.location_on_rounded),
+              decoration: ostaInput(context,
+                  label: t.addressLine, icon: Icons.location_on_rounded),
               validator: (v) => (v ?? '').trim().isEmpty ? t.errRequired : null,
             ),
             const SizedBox(height: Space.xl),
@@ -560,7 +591,8 @@ class _AddressSheetState extends State<_AddressSheet> {
               label: t.save,
               onPressed: () {
                 if (_form.currentState?.validate() ?? false) {
-                  Navigator.of(context).pop((_label.text.trim(), _line.text.trim()));
+                  Navigator.of(context)
+                      .pop((_label.text.trim(), _line.text.trim()));
                 }
               },
             ),

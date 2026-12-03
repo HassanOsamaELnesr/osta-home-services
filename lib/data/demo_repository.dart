@@ -46,8 +46,9 @@ class DemoRepository implements OstaRepository {
   final _timers = <Timer>[];
   int _idCounter = 1100;
 
-  Future<void> _wait() =>
-      latency == Duration.zero ? Future<void>.value() : Future<void>.delayed(latency);
+  Future<void> _wait() => latency == Duration.zero
+      ? Future<void>.value()
+      : Future<void>.delayed(latency);
 
   void _ensureSeeded(String uid) {
     if (_seededUsers.add(uid) && uid == 'demo-user') {
@@ -102,7 +103,8 @@ class DemoRepository implements OstaRepository {
     }
     if (password.length < 8) throw const AuthFailure('weak-password');
     if (_users.containsKey(key)) throw const AuthFailure('email-in-use');
-    final user = AppUser(uid: 'u-${key.hashCode.abs()}', name: name.trim(), email: key);
+    final user =
+        AppUser(uid: 'u-${key.hashCode.abs()}', name: name.trim(), email: key);
     _users[key] = (user: user, password: password);
     _current = user;
     _ensureSeeded(user.uid);
@@ -264,7 +266,8 @@ class DemoRepository implements OstaRepository {
   }
 
   @override
-  Future<SavedAddress> addAddress(String userId, String label, String line) async {
+  Future<SavedAddress> addAddress(
+      String userId, String label, String line) async {
     _ensureSeeded(userId);
     final a = SavedAddress(id: 'a-${_idCounter++}', label: label, line: line);
     _addresses[userId]!.add(a);

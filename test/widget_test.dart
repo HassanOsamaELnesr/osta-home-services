@@ -13,7 +13,8 @@ void main() {
 
   testWidgets('onboarding leads to sign in', (tester) async {
     await pumpOsta(tester, onboarded: false);
-    expect(find.text('Vetted pros, not phone numbers on a sticker'), findsOneWidget);
+    expect(find.text('Vetted pros, not phone numbers on a sticker'),
+        findsOneWidget);
     await tester.tap(find.text('Skip'));
     await settle(tester);
     expect(find.text('Welcome back'), findsOneWidget);
@@ -21,7 +22,8 @@ void main() {
 
   testWidgets('wrong password shows a friendly error', (tester) async {
     await pumpOsta(tester);
-    await tester.enterText(find.byKey(const Key('auth.email')), 'demo@demo.com');
+    await tester.enterText(
+        find.byKey(const Key('auth.email')), 'demo@demo.com');
     await tester.enterText(find.byKey(const Key('auth.password')), 'wrong');
     await tester.tap(find.byKey(const Key('auth.submit')));
     await settle(tester);
@@ -64,7 +66,8 @@ void main() {
     expect(find.text('You’re booked'), findsOneWidget);
 
     final bookings = await repo.watchBookings('demo-user').first;
-    final created = bookings.firstWhere((b) => b.proId == pro.id && b.status == BookingStatus.requested);
+    final created = bookings.firstWhere(
+        (b) => b.proId == pro.id && b.status == BookingStatus.requested);
     expect(created.slot, slot);
 
     // Track it, then cancel.

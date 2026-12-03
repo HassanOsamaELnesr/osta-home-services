@@ -32,7 +32,9 @@ class ProScreen extends ConsumerWidget {
               const ScreenHeader(),
               Expanded(
                 child: async.hasError
-                    ? Center(child: ErrorState(onRetry: () => ref.invalidate(proProvider(proId))))
+                    ? Center(
+                        child: ErrorState(
+                            onRetry: () => ref.invalidate(proProvider(proId))))
                     : const Padding(
                         padding: EdgeInsetsDirectional.all(Space.gutter),
                         child: SkeletonList(count: 3),
@@ -75,7 +77,8 @@ class _Body extends ConsumerWidget {
     final c = context.osta;
     final reviews = ref.watch(reviewsProvider(pro.id));
     return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, Space.sm, Space.gutter, Space.xxl),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.gutter, Space.sm, Space.gutter, Space.xxl),
       children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -88,7 +91,8 @@ class _Body extends ConsumerWidget {
                 children: [
                   Semantics(
                     header: true,
-                    child: Text(pro.localName(t.ar), style: context.text.headlineMedium),
+                    child: Text(pro.localName(t.ar),
+                        style: context.text.headlineMedium),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -138,10 +142,11 @@ class _Body extends ConsumerWidget {
                   scale: 0.99,
                   semanticLabel:
                       '${pro.services[i].localTitle(t.ar)}, ${t.fromPrice(pro.services[i].fromPrice)}',
-                  onTap: () => pushScreen<void>(
-                      context, BookingScreen(pro: pro, initialService: pro.services[i])),
+                  onTap: () => pushScreen<void>(context,
+                      BookingScreen(pro: pro, initialService: pro.services[i])),
                   child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.md, Space.md, Space.md),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        Space.lg, Space.md, Space.md, Space.md),
                     child: Row(
                       children: [
                         Expanded(
@@ -178,7 +183,8 @@ class _Body extends ConsumerWidget {
               SkeletonBox(height: 96, radius: Radii.mdAll),
             ]),
           ),
-          error: (_, __) => ErrorState(onRetry: () => ref.invalidate(reviewsProvider(pro.id))),
+          error: (_, __) => ErrorState(
+              onRetry: () => ref.invalidate(reviewsProvider(pro.id))),
           data: (list) => Column(
             children: [
               for (var i = 0; i < list.length; i++) ...[
@@ -232,10 +238,12 @@ class _Stats extends StatelessWidget {
         );
     Widget sep() => Container(width: 1, height: 36, color: c.line);
     return OstaCard(
-      padding: const EdgeInsetsDirectional.symmetric(vertical: Space.lg, horizontal: Space.sm),
+      padding: const EdgeInsetsDirectional.symmetric(
+          vertical: Space.lg, horizontal: Space.sm),
       child: Row(
         children: [
-          cell(pro.rating.toStringAsFixed(1), t.reviews(pro.reviewCount), icon: Icons.star_rounded),
+          cell(pro.rating.toStringAsFixed(1), t.reviews(pro.reviewCount),
+              icon: Icons.star_rounded),
           sep(),
           cell('${pro.jobsDone}', t.jobsShort),
           sep(),
@@ -270,7 +278,8 @@ class _ReviewCard extends StatelessWidget {
                     style: context.text.labelLarge),
               ),
               const SizedBox(width: Space.sm),
-              Expanded(child: Text(review.author, style: context.text.titleSmall)),
+              Expanded(
+                  child: Text(review.author, style: context.text.titleSmall)),
               RatingStars(rating: review.rating.toDouble(), size: 15),
             ],
           ),
@@ -300,7 +309,8 @@ class _ReviewCard extends StatelessWidget {
 }
 
 class _BookBar extends StatelessWidget {
-  const _BookBar({required this.label, required this.price, required this.onBook});
+  const _BookBar(
+      {required this.label, required this.price, required this.onBook});
 
   final String label;
   final String price;
@@ -318,7 +328,8 @@ class _BookBar extends StatelessWidget {
         top: false,
         child: ContentWidth(
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, Space.md, Space.gutter, Space.md),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+                Space.gutter, Space.md, Space.gutter, Space.md),
             child: Row(
               children: [
                 Expanded(

@@ -43,7 +43,8 @@ Future<DemoRepository> pumpOsta(
         repositoryProvider.overrideWithValue(repo),
         clockProvider.overrideWithValue(() => testNow),
         initialSettingsProvider.overrideWithValue(
-          Settings(locale: Locale(locale), themeMode: theme, onboarded: onboarded),
+          Settings(
+              locale: Locale(locale), themeMode: theme, onboarded: onboarded),
         ),
       ],
       child: home ?? const OstaApp(),

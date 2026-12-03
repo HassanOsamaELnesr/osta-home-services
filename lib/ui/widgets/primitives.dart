@@ -183,15 +183,16 @@ class OstaButton extends StatelessWidget {
                 color: bg,
                 borderRadius: Radii.pillAll,
                 border: border == null ? null : Border.all(color: border),
-                boxShadow: kind == OstaButtonKind.primary && !c.isDark && enabled
-                    ? [
-                        BoxShadow(
-                          color: c.brand.withValues(alpha: 0.22),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
-                        ),
-                      ]
-                    : null,
+                boxShadow:
+                    kind == OstaButtonKind.primary && !c.isDark && enabled
+                        ? [
+                            BoxShadow(
+                              color: c.brand.withValues(alpha: 0.22),
+                              blurRadius: 18,
+                              offset: const Offset(0, 6),
+                            ),
+                          ]
+                        : null,
               ),
               child: content,
             ),
@@ -398,8 +399,8 @@ InputDecoration ostaInput(
     floatingLabelStyle: context.text.labelMedium!.copyWith(color: c.brand),
     hintStyle: context.text.bodyMedium!.copyWith(color: c.inkMuted),
     errorStyle: context.text.labelSmall!.copyWith(color: c.danger),
-    contentPadding:
-        const EdgeInsetsDirectional.symmetric(horizontal: Space.lg, vertical: 18),
+    contentPadding: const EdgeInsetsDirectional.symmetric(
+        horizontal: Space.lg, vertical: 18),
     border: b(c.line),
     enabledBorder: b(c.line),
     focusedBorder: b(c.brand, 2),
@@ -410,7 +411,11 @@ InputDecoration ostaInput(
 
 /// The Osta mark + wordmark.
 class OstaLogo extends StatelessWidget {
-  const OstaLogo({super.key, this.size = 40, this.showWordmark = true, this.label = 'Osta'});
+  const OstaLogo(
+      {super.key,
+      this.size = 40,
+      this.showWordmark = true,
+      this.label = 'Osta'});
 
   final double size;
   final bool showWordmark;
@@ -425,7 +430,8 @@ class OstaLogo extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            CustomPaint(size: Size.square(size), painter: const OstaMarkPainter()),
+            CustomPaint(
+                size: Size.square(size), painter: const OstaMarkPainter()),
             if (showWordmark) ...[
               SizedBox(width: size * 0.28),
               Text(
@@ -471,15 +477,17 @@ class OstaMarkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width / 1024;
-    final rrect = RRect.fromRectAndRadius(
-        Offset.zero & size, Radius.circular(232 * s));
+    final rrect =
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(232 * s));
     canvas.save();
     canvas.clipRRect(rrect);
-    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFF0E5A47));
+    canvas.drawRect(
+        Offset.zero & size, Paint()..color = const Color(0xFF0E5A47));
     final hex = Path();
     for (var i = 0; i < 6; i++) {
       final a = math.pi / 6 + i * math.pi / 3;
-      final p = Offset(512 * s + math.cos(a) * 268 * s, 452 * s + math.sin(a) * 268 * s);
+      final p = Offset(
+          512 * s + math.cos(a) * 268 * s, 452 * s + math.sin(a) * 268 * s);
       if (i == 0) {
         hex.moveTo(p.dx, p.dy);
       } else {

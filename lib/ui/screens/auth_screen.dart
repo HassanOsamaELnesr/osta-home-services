@@ -50,7 +50,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     } on AuthFailure catch (e) {
       if (mounted) setState(() => _error = L10n.of(context).authError(e.code));
     } catch (_) {
-      if (mounted) setState(() => _error = L10n.of(context).authError('unknown'));
+      if (mounted)
+        setState(() => _error = L10n.of(context).authError('unknown'));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -103,7 +104,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       const SizedBox(height: Space.sm),
                       Text(
                         _signUp ? t.signUpSubtitle : t.signInSubtitle,
-                        style: context.text.bodyLarge!.copyWith(color: c.inkMuted),
+                        style:
+                            context.text.bodyLarge!.copyWith(color: c.inkMuted),
                       ),
                     ],
                   ),
@@ -114,7 +116,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   curve: Motion.standard,
                   child: _signUp
                       ? Padding(
-                          padding: const EdgeInsetsDirectional.only(bottom: Space.md),
+                          padding: const EdgeInsetsDirectional.only(
+                              bottom: Space.md),
                           child: TextFormField(
                             key: const Key('auth.name'),
                             controller: _name,
@@ -122,7 +125,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                             autofillHints: const [AutofillHints.name],
                             textCapitalization: TextCapitalization.words,
                             decoration: ostaInput(context,
-                                label: t.fullName, icon: Icons.person_outline_rounded),
+                                label: t.fullName,
+                                icon: Icons.person_outline_rounded),
                             validator: (v) =>
                                 (v ?? '').trim().isEmpty ? t.errRequired : null,
                           ),
@@ -183,11 +187,13 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   child: _error == null
                       ? const SizedBox(width: double.infinity)
                       : Padding(
-                          padding: const EdgeInsetsDirectional.only(top: Space.md),
+                          padding:
+                              const EdgeInsetsDirectional.only(top: Space.md),
                           child: Semantics(
                             liveRegion: true,
                             child: Container(
-                              padding: const EdgeInsetsDirectional.all(Space.md),
+                              padding:
+                                  const EdgeInsetsDirectional.all(Space.md),
                               decoration: BoxDecoration(
                                 color: c.danger.withValues(alpha: 0.08),
                                 borderRadius: Radii.smAll,
@@ -232,16 +238,19 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(_signUp ? t.haveAccount : t.noAccount,
-                          style: context.text.bodyMedium!.copyWith(color: c.inkMuted)),
+                          style: context.text.bodyMedium!
+                              .copyWith(color: c.inkMuted)),
                       TextButton(
                         onPressed: () => setState(() {
                           _signUp = !_signUp;
                           _error = null;
                         }),
-                        style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                        style: TextButton.styleFrom(
+                            minimumSize: const Size(48, 48)),
                         child: Text(
                           _signUp ? t.signIn : t.signUp,
-                          style: context.text.labelLarge!.copyWith(color: c.brand),
+                          style:
+                              context.text.labelLarge!.copyWith(color: c.brand),
                         ),
                       ),
                     ],

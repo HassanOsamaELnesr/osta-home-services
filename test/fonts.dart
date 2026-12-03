@@ -30,7 +30,8 @@ Future<void> loadAppFonts() async {
   var dir = File(Platform.resolvedExecutable).parent;
   for (var i = 0; i < 6; i++) {
     candidates.add('${dir.path}/material_fonts/MaterialIcons-Regular.otf');
-    candidates.add('${dir.path}/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    candidates
+        .add('${dir.path}/artifacts/material_fonts/MaterialIcons-Regular.otf');
     dir = dir.parent;
   }
   for (final path in candidates) {
@@ -44,4 +45,3 @@ Future<void> loadAppFonts() async {
     }
   }
 }
-

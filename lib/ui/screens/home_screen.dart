@@ -23,7 +23,8 @@ class HomeScreen extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
     final user = ref.watch(currentUserProvider);
     final pros = ref.watch(prosProvider(null));
-    final bookings = ref.watch(bookingsProvider).valueOrNull ?? const <Booking>[];
+    final bookings =
+        ref.watch(bookingsProvider).valueOrNull ?? const <Booking>[];
     final active = bookings.where((b) => b.status.isActive).toList()
       ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final width = MediaQuery.sizeOf(context).width;
@@ -67,7 +68,9 @@ class HomeScreen extends ConsumerWidget {
                                   const SizedBox(width: 4),
                                   Flexible(
                                     child: Text(
-                                      t.ar ? 'مدينة نصر، القاهرة' : 'Nasr City, Cairo',
+                                      t.ar
+                                          ? 'مدينة نصر، القاهرة'
+                                          : 'Nasr City, Cairo',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: context.text.titleSmall,
@@ -78,19 +81,21 @@ class HomeScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        OstaLogo(size: 40, showWordmark: false, label: t.appName),
+                        OstaLogo(
+                            size: 40, showWordmark: false, label: t.appName),
                       ],
                     ),
                     const SizedBox(height: Space.xl),
                     Semantics(
                       header: true,
-                      child: Text(t.homeQuestion, style: context.text.displaySmall),
+                      child: Text(t.homeQuestion,
+                          style: context.text.displaySmall),
                     ),
                     const SizedBox(height: Space.lg),
                     _SearchBar(
                       hint: t.searchHint,
-                      onTap: () => pushScreen<void>(
-                          context, const ProsScreen(category: null, searchFirst: true)),
+                      onTap: () => pushScreen<void>(context,
+                          const ProsScreen(category: null, searchFirst: true)),
                     ),
                     if (active.isNotEmpty) ...[
                       const SizedBox(height: Space.section),
@@ -111,16 +116,18 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
               SliverPadding(
-                padding:
-                    const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: Space.gutter),
                 sliver: SliverGrid(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: cols,
                     mainAxisSpacing: Space.md,
                     crossAxisSpacing: Space.md,
                     // Icon + padding + two lines of title, scaled with text size.
-                    mainAxisExtent:
-                        84 + 2 * MediaQuery.textScalerOf(context).scale(t.ar ? 24 : 21),
+                    mainAxisExtent: 84 +
+                        2 *
+                            MediaQuery.textScalerOf(context)
+                                .scale(t.ar ? 24 : 21),
                   ),
                   delegate: SliverChildListDelegate([
                     for (final cat in ServiceCategory.values)
@@ -138,7 +145,8 @@ class HomeScreen extends ConsumerWidget {
               SliverPadding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                     Space.gutter, Space.xl, Space.gutter, 0),
-                sliver: SliverToBoxAdapter(child: _GuaranteeBanner(text: t.guarantee)),
+                sliver: SliverToBoxAdapter(
+                    child: _GuaranteeBanner(text: t.guarantee)),
               ),
               SliverPadding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
@@ -156,7 +164,8 @@ class HomeScreen extends ConsumerWidget {
                       error: (_, __) => ErrorState(
                           onRetry: () => ref.invalidate(prosProvider(null))),
                       data: (list) {
-                        final top = list.where((p) => p.topPro).take(4).toList();
+                        final top =
+                            list.where((p) => p.topPro).take(4).toList();
                         return Column(
                           children: [
                             for (var i = 0; i < top.length; i++) ...[
@@ -165,7 +174,9 @@ class HomeScreen extends ConsumerWidget {
                                 child: ProTile(
                                   pro: top[i],
                                   onTap: () => pushScreen<void>(
-                                      context, ProScreen(proId: top[i].id, initial: top[i])),
+                                      context,
+                                      ProScreen(
+                                          proId: top[i].id, initial: top[i])),
                                 ),
                               ),
                               const SizedBox(height: Space.md),
@@ -205,13 +216,17 @@ class _SearchBar extends StatelessWidget {
           button: false,
           child: Container(
             height: 56,
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.lg),
+            padding:
+                const EdgeInsetsDirectional.symmetric(horizontal: Space.lg),
             decoration: BoxDecoration(
               color: c.surface,
               borderRadius: Radii.pillAll,
               border: Border.all(color: c.line),
               boxShadow: [
-                BoxShadow(color: c.shadow, blurRadius: 24, offset: const Offset(0, 8)),
+                BoxShadow(
+                    color: c.shadow,
+                    blurRadius: 24,
+                    offset: const Offset(0, 8)),
               ],
             ),
             child: Row(
@@ -229,7 +244,8 @@ class _SearchBar extends StatelessWidget {
                 Container(
                   width: 36,
                   height: 36,
-                  decoration: BoxDecoration(color: c.ink, shape: BoxShape.circle),
+                  decoration:
+                      BoxDecoration(color: c.ink, shape: BoxShape.circle),
                   child: Icon(Icons.tune_rounded, size: 18, color: c.canvas),
                 ),
               ],
@@ -262,7 +278,8 @@ class _GuaranteeBanner extends StatelessWidget {
                 angle: 0.5,
                 child: Icon(Icons.hexagon_outlined,
                     size: 120,
-                    color: (c.isDark ? c.brand : c.onBrand).withValues(alpha: 0.10)),
+                    color: (c.isDark ? c.brand : c.onBrand)
+                        .withValues(alpha: 0.10)),
               ),
             ),
             Column(

@@ -41,7 +41,8 @@ List<Pro> filterPros(
 }
 
 class ProsScreen extends ConsumerStatefulWidget {
-  const ProsScreen({super.key, required this.category, this.searchFirst = false});
+  const ProsScreen(
+      {super.key, required this.category, this.searchFirst = false});
 
   final ServiceCategory? category;
   final bool searchFirst;
@@ -67,7 +68,8 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
     final t = L10n.of(context);
     final c = context.osta;
     final async = ref.watch(prosProvider(widget.category));
-    final title = widget.category == null ? t.topPros : t.category(widget.category!);
+    final title =
+        widget.category == null ? t.topPros : t.category(widget.category!);
 
     return Scaffold(
       body: SafeArea(
@@ -77,14 +79,16 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
             children: [
               ScreenHeader(title: title),
               Padding(
-                padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: Space.gutter),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (widget.category != null) ...[
                       Text(
                         t.categoryBlurb(widget.category!),
-                        style: context.text.bodyMedium!.copyWith(color: c.inkMuted),
+                        style: context.text.bodyMedium!
+                            .copyWith(color: c.inkMuted),
                       ),
                       const SizedBox(height: Space.md),
                     ],
@@ -102,10 +106,12 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
                             ? null
                             : IconButton(
                                 tooltip: t.clearFilters,
-                                icon: Icon(Icons.close_rounded, color: c.inkMuted),
+                                icon: Icon(Icons.close_rounded,
+                                    color: c.inkMuted),
                                 onPressed: () => setState(_query.clear),
                               ),
-                      ).copyWith(floatingLabelBehavior: FloatingLabelBehavior.never),
+                      ).copyWith(
+                          floatingLabelBehavior: FloatingLabelBehavior.never),
                     ),
                   ],
                 ),
@@ -115,7 +121,8 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
                 height: 48,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                  padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: Space.gutter),
                   children: [
                     OstaChip(
                       label: t.filterToday,
@@ -144,12 +151,14 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
               Expanded(
                 child: async.when(
                   loading: () => const SingleChildScrollView(
-                    padding: EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                    padding: EdgeInsetsDirectional.symmetric(
+                        horizontal: Space.gutter),
                     child: SkeletonList(count: 5),
                   ),
                   error: (_, __) => Center(
                     child: ErrorState(
-                        onRetry: () => ref.invalidate(prosProvider(widget.category))),
+                        onRetry: () =>
+                            ref.invalidate(prosProvider(widget.category))),
                   ),
                   data: (all) {
                     final list = filterPros(
@@ -166,7 +175,9 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
                         child: EmptyState(
                           icon: Icons.search_off_rounded,
                           title: filtered ? t.noProsTitle : t.noResults,
-                          body: filtered ? t.noProsBody : t.noResultsFor(_query.text),
+                          body: filtered
+                              ? t.noProsBody
+                              : t.noResultsFor(_query.text),
                           action: t.clearFilters,
                           onAction: () => setState(() {
                             _today = _top = _verified = false;
@@ -179,7 +190,8 @@ class _ProsScreenState extends ConsumerState<ProsScreen> {
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           Space.gutter, 0, Space.gutter, Space.xxl),
                       itemCount: list.length + 1,
-                      separatorBuilder: (_, __) => const SizedBox(height: Space.md),
+                      separatorBuilder: (_, __) =>
+                          const SizedBox(height: Space.md),
                       itemBuilder: (context, i) {
                         if (i == 0) {
                           return Semantics(

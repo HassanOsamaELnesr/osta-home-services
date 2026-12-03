@@ -33,7 +33,8 @@ class BookingDetailScreen extends ConsumerWidget {
     try {
       await repo.cancelBooking(b.id);
       HapticFeedback.mediumImpact();
-      if (context.mounted) showOstaSnack(context, t.cancelled, icon: Icons.check_rounded);
+      if (context.mounted)
+        showOstaSnack(context, t.cancelled, icon: Icons.check_rounded);
     } catch (_) {
       if (context.mounted) showOstaSnack(context, t.authError('unknown'));
     }
@@ -51,12 +52,12 @@ class BookingDetailScreen extends ConsumerWidget {
     final repo = ref.read(repositoryProvider);
     try {
       await repo.rateBooking(
-            b.id,
-            rating: result.$1,
-            tags: result.$2,
-            comment: result.$3,
-            author: user?.name ?? 'Osta user',
-          );
+        b.id,
+        rating: result.$1,
+        tags: result.$2,
+        comment: result.$3,
+        author: user?.name ?? 'Osta user',
+      );
       HapticFeedback.mediumImpact();
       if (!context.mounted) return;
       ref.invalidate(reviewsProvider(b.proId));
@@ -86,7 +87,9 @@ class BookingDetailScreen extends ConsumerWidget {
                         padding: EdgeInsetsDirectional.all(Space.gutter),
                         child: SkeletonList(count: 2),
                       )
-                    : Center(child: ErrorState(onRetry: () => ref.invalidate(bookingsProvider))),
+                    : Center(
+                        child: ErrorState(
+                            onRetry: () => ref.invalidate(bookingsProvider))),
               ),
             ],
           ),
@@ -112,7 +115,8 @@ class BookingDetailScreen extends ConsumerWidget {
                         key: ValueKey(b.status),
                         padding: const EdgeInsetsDirectional.all(Space.lg),
                         decoration: BoxDecoration(
-                          color: statusColor(c, b.status).withValues(alpha: c.isDark ? 0.14 : 0.08),
+                          color: statusColor(c, b.status)
+                              .withValues(alpha: c.isDark ? 0.14 : 0.08),
                           borderRadius: Radii.lgAll,
                         ),
                         child: Semantics(
@@ -122,10 +126,12 @@ class BookingDetailScreen extends ConsumerWidget {
                             children: [
                               StatusPill(status: b.status),
                               const SizedBox(height: Space.md),
-                              Text(t.statusDetail(b.status), style: context.text.headlineSmall),
+                              Text(t.statusDetail(b.status),
+                                  style: context.text.headlineSmall),
                               const SizedBox(height: Space.xs),
                               Text(t.whenLine(b, now),
-                                  style: context.text.bodyMedium!.copyWith(color: c.inkMuted)),
+                                  style: context.text.bodyMedium!
+                                      .copyWith(color: c.inkMuted)),
                             ],
                           ),
                         ),
@@ -139,12 +145,27 @@ class BookingDetailScreen extends ConsumerWidget {
                     OstaCard(
                       child: Column(
                         children: [
-                          _Row(icon: categoryIcon(b.category), label: t.service, value: b.localService(t.ar)),
-                          _Row(icon: Icons.person_rounded, label: t.ar ? 'الأسطى' : 'Osta', value: b.localProName(t.ar)),
-                          _Row(icon: Icons.schedule_rounded, label: t.when, value: t.whenLine(b, now)),
-                          _Row(icon: Icons.location_on_rounded, label: t.where, value: b.address),
+                          _Row(
+                              icon: categoryIcon(b.category),
+                              label: t.service,
+                              value: b.localService(t.ar)),
+                          _Row(
+                              icon: Icons.person_rounded,
+                              label: t.ar ? 'الأسطى' : 'Osta',
+                              value: b.localProName(t.ar)),
+                          _Row(
+                              icon: Icons.schedule_rounded,
+                              label: t.when,
+                              value: t.whenLine(b, now)),
+                          _Row(
+                              icon: Icons.location_on_rounded,
+                              label: t.where,
+                              value: b.address),
                           if (b.notes.isNotEmpty)
-                            _Row(icon: Icons.edit_note_rounded, label: t.notes, value: b.notes),
+                            _Row(
+                                icon: Icons.edit_note_rounded,
+                                label: t.notes,
+                                value: b.notes),
                           _Row(
                             icon: Icons.receipt_long_rounded,
                             label: t.total,
@@ -170,7 +191,8 @@ class BookingDetailScreen extends ConsumerWidget {
                           children: [
                             RatingStars(rating: b.rating!.toDouble(), size: 20),
                             const SizedBox(width: Space.md),
-                            Text(t.youRated(b.rating!), style: context.text.titleSmall),
+                            Text(t.youRated(b.rating!),
+                                style: context.text.titleSmall),
                           ],
                         ),
                       ),
@@ -181,9 +203,11 @@ class BookingDetailScreen extends ConsumerWidget {
                         icon: Icons.refresh_rounded,
                         kind: OstaButtonKind.secondary,
                         onPressed: () async {
-                          final pro = await ref.read(proProvider(b.proId).future);
+                          final pro =
+                              await ref.read(proProvider(b.proId).future);
                           if (pro != null && context.mounted) {
-                            await pushScreen<void>(context, BookingScreen(pro: pro));
+                            await pushScreen<void>(
+                                context, BookingScreen(pro: pro));
                           }
                         },
                       ),
@@ -207,7 +231,11 @@ class BookingDetailScreen extends ConsumerWidget {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.icon, required this.label, required this.value, this.last = false});
+  const _Row(
+      {required this.icon,
+      required this.label,
+      required this.value,
+      this.last = false});
 
   final IconData icon;
   final String label;
@@ -257,14 +285,16 @@ class _ConfirmSheet extends StatelessWidget {
     final c = context.osta;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, 0, Space.gutter, Space.lg),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.gutter, 0, Space.gutter, Space.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title, style: context.text.titleLarge),
             const SizedBox(height: Space.sm),
-            Text(body, style: context.text.bodyMedium!.copyWith(color: c.inkMuted)),
+            Text(body,
+                style: context.text.bodyMedium!.copyWith(color: c.inkMuted)),
             const SizedBox(height: Space.xl),
             OstaButton(
               key: const Key('sheet.confirm'),
@@ -311,8 +341,8 @@ class _RateSheetState extends State<RateSheet> {
     final t = L10n.of(context);
     final c = context.osta;
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-          Space.gutter, 0, Space.gutter, MediaQuery.viewInsetsOf(context).bottom + Space.xl),
+      padding: EdgeInsetsDirectional.fromSTEB(Space.gutter, 0, Space.gutter,
+          MediaQuery.viewInsetsOf(context).bottom + Space.xl),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -340,7 +370,9 @@ class _RateSheetState extends State<RateSheet> {
                             scale: _rating >= i ? 1.08 : 1,
                             duration: Motion.of(context, Motion.short),
                             child: Icon(
-                              _rating >= i ? Icons.star_rounded : Icons.star_outline_rounded,
+                              _rating >= i
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
                               size: 44,
                               color: _rating >= i ? c.accent : c.line,
                             ),

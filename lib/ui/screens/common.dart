@@ -29,9 +29,11 @@ class LanguageToggle extends ConsumerWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
             alignment: Alignment.center,
-            padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.md),
+            padding:
+                const EdgeInsetsDirectional.symmetric(horizontal: Space.md),
             child: Container(
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 borderRadius: Radii.pillAll,
                 border: Border.all(color: c.line),
@@ -61,7 +63,8 @@ class LanguageToggle extends ConsumerWidget {
 
 /// Custom top bar: back button + title, no Material AppBar look.
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, this.title, this.trailing, this.showBack = true});
+  const ScreenHeader(
+      {super.key, this.title, this.trailing, this.showBack = true});
 
   final String? title;
   final Widget? trailing;
@@ -71,7 +74,8 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L10n.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(Space.md, Space.sm, Space.md, Space.sm),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.md, Space.sm, Space.md, Space.sm),
       child: Row(
         children: [
           if (showBack && Navigator.of(context).canPop())

@@ -32,7 +32,8 @@ void main() {
     test('rejects slots starting within the next hour or in the past', () {
       for (final s in ['09:00', '11:00', '13:00']) {
         expect(
-          isSlotAvailable(proId: 'x', day: DateTime(2026, 12, 3), slot: s, now: now),
+          isSlotAvailable(
+              proId: 'x', day: DateTime(2026, 12, 3), slot: s, now: now),
           isFalse,
           reason: s,
         );
@@ -58,10 +59,12 @@ void main() {
     test('is deterministic and leaves most future slots open', () {
       final day = DateTime(2026, 12, 6);
       final a = kDailySlots
-          .where((s) => isSlotAvailable(proId: 'p-1', day: day, slot: s, now: now))
+          .where(
+              (s) => isSlotAvailable(proId: 'p-1', day: day, slot: s, now: now))
           .toList();
       final b = kDailySlots
-          .where((s) => isSlotAvailable(proId: 'p-1', day: day, slot: s, now: now))
+          .where(
+              (s) => isSlotAvailable(proId: 'p-1', day: day, slot: s, now: now))
           .toList();
       expect(a, b);
       expect(a.length, greaterThanOrEqualTo(3));

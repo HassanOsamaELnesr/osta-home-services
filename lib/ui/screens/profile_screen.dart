@@ -20,13 +20,15 @@ class ProfileScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final addresses = ref.watch(addressesProvider).valueOrNull ?? const [];
     final bookings = ref.watch(bookingsProvider).valueOrNull ?? const [];
-    final done = bookings.where((b) => b.rating != null || !b.status.isActive).length;
+    final done =
+        bookings.where((b) => b.rating != null || !b.status.isActive).length;
 
     return SafeArea(
       bottom: false,
       child: ContentWidth(
         child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(Space.gutter, Space.lg, Space.gutter, Space.xxl),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+              Space.gutter, Space.lg, Space.gutter, Space.xxl),
           children: [
             Semantics(
               header: true,
@@ -40,10 +42,14 @@ class ProfileScreen extends ConsumerWidget {
                     width: 60,
                     height: 60,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: c.ink, borderRadius: BorderRadius.circular(20)),
+                    decoration: BoxDecoration(
+                        color: c.ink, borderRadius: BorderRadius.circular(20)),
                     child: Text(
-                      (user?.name.isNotEmpty ?? false) ? user!.name.characters.first : '·',
-                      style: context.text.headlineSmall!.copyWith(color: c.canvas),
+                      (user?.name.isNotEmpty ?? false)
+                          ? user!.name.characters.first
+                          : '·',
+                      style:
+                          context.text.headlineSmall!.copyWith(color: c.canvas),
                     ),
                   ),
                   const SizedBox(width: Space.lg),
@@ -53,24 +59,29 @@ class ProfileScreen extends ConsumerWidget {
                       children: [
                         Text(user?.name ?? '', style: context.text.titleLarge),
                         Text(user?.email ?? '',
-                            textDirection: TextDirection.ltr, style: context.text.bodySmall),
+                            textDirection: TextDirection.ltr,
+                            style: context.text.bodySmall),
                         if (user?.phone.isNotEmpty ?? false)
                           Text(user!.phone,
-                              textDirection: TextDirection.ltr, style: context.text.bodySmall),
+                              textDirection: TextDirection.ltr,
+                              style: context.text.bodySmall),
                       ],
                     ),
                   ),
                   Column(
                     children: [
                       Text('$done', style: context.text.titleLarge),
-                      Text(t.ar ? 'زيارات' : 'visits', style: context.text.bodySmall),
+                      Text(t.ar ? 'زيارات' : 'visits',
+                          style: context.text.bodySmall),
                     ],
                   ),
                 ],
               ),
             ),
             const SizedBox(height: Space.lg),
-            _PlusCard(onTap: () => showOstaSnack(context, t.plusSoon, icon: Icons.schedule_rounded)),
+            _PlusCard(
+                onTap: () => showOstaSnack(context, t.plusSoon,
+                    icon: Icons.schedule_rounded)),
             const SizedBox(height: Space.section),
             SectionHeader(t.addresses),
             OstaCard(
@@ -87,7 +98,9 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                   ],
                   if (addresses.isEmpty)
-                    _Tile(icon: Icons.add_location_alt_rounded, title: t.noAddresses),
+                    _Tile(
+                        icon: Icons.add_location_alt_rounded,
+                        title: t.noAddresses),
                 ],
               ),
             ),
@@ -129,7 +142,8 @@ class ProfileScreen extends ConsumerWidget {
                       trailing: Switch.adaptive(
                         value: settings.pushEnabled,
                         activeTrackColor: c.brand,
-                        onChanged: (v) => ref.read(settingsProvider.notifier).setPush(v),
+                        onChanged: (v) =>
+                            ref.read(settingsProvider.notifier).setPush(v),
                       ),
                     ),
                   ),
@@ -170,7 +184,8 @@ class ProfileScreen extends ConsumerWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text('${t.demoMode} · ${t.demoModeBody}',
-                        textAlign: TextAlign.center, style: context.text.bodySmall),
+                        textAlign: TextAlign.center,
+                        style: context.text.bodySmall),
                   ),
                 ],
               ),
@@ -212,10 +227,12 @@ class _PlusCard extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Icon(Icons.workspace_premium_rounded, color: c.accent, size: 22),
+                              Icon(Icons.workspace_premium_rounded,
+                                  color: c.accent, size: 22),
                               const SizedBox(width: 6),
                               Text(t.plusTitle,
-                                  style: context.text.headlineSmall!.copyWith(color: fg)),
+                                  style: context.text.headlineSmall!
+                                      .copyWith(color: fg)),
                             ],
                           ),
                           const SizedBox(height: Space.xs),
@@ -272,7 +289,8 @@ class _Tile extends StatelessWidget {
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.md, Space.md, Space.md),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+            Space.lg, Space.md, Space.md, Space.md),
         child: Row(
           children: [
             Icon(icon, color: iconColor ?? c.ink, size: 22),
@@ -282,7 +300,8 @@ class _Tile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: context.text.titleSmall!.copyWith(color: titleColor)),
+                      style:
+                          context.text.titleSmall!.copyWith(color: titleColor)),
                   if (subtitle != null)
                     Text(subtitle!, style: context.text.bodySmall),
                 ],
@@ -304,13 +323,15 @@ class _Tile extends StatelessWidget {
       ),
     );
     if (onTap == null) return row;
-    return Pressable(onTap: onTap, scale: 0.99, semanticLabel: title, child: row);
+    return Pressable(
+        onTap: onTap, scale: 0.99, semanticLabel: title, child: row);
   }
 }
 
 /// Compact segmented choice for settings rows.
 class _Choice extends StatelessWidget {
-  const _Choice({required this.options, required this.index, required this.onChanged});
+  const _Choice(
+      {required this.options, required this.index, required this.onChanged});
 
   final List<String> options;
   final int index;
@@ -336,9 +357,11 @@ class _Choice extends StatelessWidget {
                   button: false,
                   child: AnimatedContainer(
                     duration: Motion.of(context, Motion.short),
-                    constraints: const BoxConstraints(minHeight: 42, minWidth: 48),
+                    constraints:
+                        const BoxConstraints(minHeight: 42, minWidth: 48),
                     alignment: Alignment.center,
-                    padding: const EdgeInsetsDirectional.symmetric(horizontal: 10),
+                    padding:
+                        const EdgeInsetsDirectional.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: i == index ? c.surface : Colors.transparent,
                       borderRadius: Radii.pillAll,
@@ -347,7 +370,8 @@ class _Choice extends StatelessWidget {
                       options[i],
                       style: context.text.labelMedium!.copyWith(
                         color: i == index ? c.ink : c.inkMuted,
-                        fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            i == index ? FontWeight.w700 : FontWeight.w500,
                         letterSpacing: 0,
                       ),
                     ),
@@ -377,7 +401,8 @@ class AboutScreen extends StatelessWidget {
             children: [
               ScreenHeader(title: t.aboutOsta),
               Padding(
-                padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+                padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: Space.gutter),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -387,7 +412,8 @@ class AboutScreen extends StatelessWidget {
                     Text(t.tagline, style: context.text.headlineSmall),
                     const SizedBox(height: Space.md),
                     Text(t.aboutBody,
-                        style: context.text.bodyLarge!.copyWith(color: c.inkMuted)),
+                        style: context.text.bodyLarge!
+                            .copyWith(color: c.inkMuted)),
                     const SizedBox(height: Space.xl),
                     OstaCard(
                       child: Column(
@@ -400,9 +426,11 @@ class AboutScreen extends StatelessWidget {
                               style: context.text.titleMedium),
                           Text('elevate.gt.tc',
                               textDirection: TextDirection.ltr,
-                              style: context.text.bodyMedium!.copyWith(color: c.brand)),
+                              style: context.text.bodyMedium!
+                                  .copyWith(color: c.brand)),
                           const SizedBox(height: Space.md),
-                          Text('${t.version} 1.0.0', style: context.text.bodySmall),
+                          Text('${t.version} 1.0.0',
+                              style: context.text.bodySmall),
                         ],
                       ),
                     ),
@@ -414,7 +442,8 @@ class AboutScreen extends StatelessWidget {
                         context: context,
                         applicationName: 'Osta',
                         applicationVersion: '1.0.0',
-                        applicationLegalese: '© 2026 Hassan Osama Elnesr — Elevate',
+                        applicationLegalese:
+                            '© 2026 Hassan Osama Elnesr — Elevate',
                       ),
                     ),
                     const SizedBox(height: Space.xl),

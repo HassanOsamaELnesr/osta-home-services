@@ -38,14 +38,20 @@ void main() {
     });
 
     test('sign up validates and rejects duplicates', () async {
-      expect(() => repo.signUp('A', 'bad', '12345678'),
-          throwsA(isA<AuthFailure>().having((e) => e.code, 'code', 'invalid-email')));
-      expect(() => repo.signUp('A', 'a@b.co', '123'),
-          throwsA(isA<AuthFailure>().having((e) => e.code, 'code', 'weak-password')));
+      expect(
+          () => repo.signUp('A', 'bad', '12345678'),
+          throwsA(isA<AuthFailure>()
+              .having((e) => e.code, 'code', 'invalid-email')));
+      expect(
+          () => repo.signUp('A', 'a@b.co', '123'),
+          throwsA(isA<AuthFailure>()
+              .having((e) => e.code, 'code', 'weak-password')));
       final u = await repo.signUp('Nada Ali', 'nada@example.com', 'password1');
       expect(u.firstName, 'Nada');
-      expect(() => repo.signUp('X', 'nada@example.com', 'password1'),
-          throwsA(isA<AuthFailure>().having((e) => e.code, 'code', 'email-in-use')));
+      expect(
+          () => repo.signUp('X', 'nada@example.com', 'password1'),
+          throwsA(isA<AuthFailure>()
+              .having((e) => e.code, 'code', 'email-in-use')));
     });
   });
 
@@ -57,8 +63,8 @@ void main() {
 
     setUp(() async {
       user = await repo.signIn(AppConfig.demoEmail, AppConfig.demoPassword);
-      slot = kDailySlots
-          .firstWhere((s) => isSlotAvailable(proId: pro.id, day: day, slot: s, now: now));
+      slot = kDailySlots.firstWhere(
+          (s) => isSlotAvailable(proId: pro.id, day: day, slot: s, now: now));
     });
 
     BookingRequest request() => BookingRequest(
@@ -88,7 +94,8 @@ void main() {
       expect(() => repo.createBooking(user.uid, request()), throwsStateError);
     });
 
-    test('cancel frees the slot; completed visits cannot be cancelled', () async {
+    test('cancel frees the slot; completed visits cannot be cancelled',
+        () async {
       final b = await repo.createBooking(user.uid, request());
       await repo.cancelBooking(b.id);
       final taken = await repo.takenSlots(pro.id);
@@ -103,7 +110,8 @@ void main() {
       expect(list.firstWhere((b) => b.id == 'b-0994').rating, 5);
       final reviews = await repo.fetchReviews('p-nour-crew');
       expect(reviews.first.comment, 'Great');
-      expect(() => repo.rateBooking('b-0994',
+      expect(
+          () => repo.rateBooking('b-0994',
               rating: 4, tags: const [], comment: '', author: 'L'),
           throwsStateError);
     });
@@ -118,7 +126,8 @@ void main() {
       final b = await sim.createBooking(u.uid, request());
       await Future<void>.delayed(const Duration(milliseconds: 80));
       final list = await sim.watchBookings(u.uid).first;
-      expect(list.firstWhere((x) => x.id == b.id).status, BookingStatus.completed);
+      expect(
+          list.firstWhere((x) => x.id == b.id).status, BookingStatus.completed);
       sim.dispose();
     });
   });
@@ -133,7 +142,8 @@ void main() {
 
     test('search matches English and Arabic, filters combine', () async {
       final all = await repo.fetchPros();
-      List<Pro> run(String q, {bool today = false, bool top = false, bool verified = false}) =>
+      List<Pro> run(String q,
+              {bool today = false, bool top = false, bool verified = false}) =>
           filterPros(all,
               query: q,
               todayOnly: today,
@@ -141,10 +151,13 @@ void main() {
               verifiedOnly: verified,
               t: const L10n(false));
       expect(run('heater').map((p) => p.id), contains('p-mahmoud-saber'));
-      expect(run('تكييف').every((p) => p.category == ServiceCategory.ac), isTrue);
+      expect(
+          run('تكييف').every((p) => p.category == ServiceCategory.ac), isTrue);
       expect(run('', top: true).every((p) => p.rating >= 4.8), isTrue);
-      expect(run('', today: true, verified: true)
-          .every((p) => p.availableToday && p.verified), isTrue);
+      expect(
+          run('', today: true, verified: true)
+              .every((p) => p.availableToday && p.verified),
+          isTrue);
       expect(run('zzzz'), isEmpty);
     });
   });

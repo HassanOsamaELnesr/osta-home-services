@@ -58,7 +58,11 @@ class _ShellState extends ConsumerState<Shell> {
 
 List<(IconData, IconData, String)> _items(L10n t) => [
       (Icons.home_outlined, Icons.home_rounded, t.tabHome),
-      (Icons.calendar_month_outlined, Icons.calendar_month_rounded, t.tabBookings),
+      (
+        Icons.calendar_month_outlined,
+        Icons.calendar_month_rounded,
+        t.tabBookings
+      ),
       (Icons.person_outline_rounded, Icons.person_rounded, t.tabProfile),
     ];
 
@@ -81,7 +85,8 @@ class _BottomBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.md, vertical: Space.sm),
+          padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: Space.md, vertical: Space.sm),
           child: Row(
             children: [
               for (var i = 0; i < items.length; i++)
@@ -105,7 +110,9 @@ class _BottomBar extends StatelessWidget {
                                 width: i == index ? 56 : 40,
                                 height: 30,
                                 decoration: BoxDecoration(
-                                  color: i == index ? c.brandSoft : Colors.transparent,
+                                  color: i == index
+                                      ? c.brandSoft
+                                      : Colors.transparent,
                                   borderRadius: Radii.pillAll,
                                 ),
                                 child: Icon(
@@ -121,7 +128,9 @@ class _BottomBar extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: context.text.labelSmall!.copyWith(
                                   color: i == index ? c.ink : c.inkMuted,
-                                  fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                                  fontWeight: i == index
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
                                 ),
                               ),
                             ],
@@ -175,9 +184,11 @@ class _Rail extends StatelessWidget {
                         child: AnimatedContainer(
                           duration: Motion.of(context, Motion.short),
                           height: 48,
-                          padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.md),
+                          padding: const EdgeInsetsDirectional.symmetric(
+                              horizontal: Space.md),
                           decoration: BoxDecoration(
-                            color: i == index ? c.brandSoft : Colors.transparent,
+                            color:
+                                i == index ? c.brandSoft : Colors.transparent,
                             borderRadius: Radii.pillAll,
                           ),
                           child: Row(

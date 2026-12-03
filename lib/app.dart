@@ -45,7 +45,8 @@ class RootGate extends ConsumerWidget {
     if (!onboarded) {
       child = const OnboardingScreen(key: ValueKey('onboarding'));
     } else if (auth.isLoading && !auth.hasValue) {
-      child = const ColoredBox(color: Colors.transparent, key: ValueKey('wait'));
+      child =
+          const ColoredBox(color: Colors.transparent, key: ValueKey('wait'));
     } else if (auth.valueOrNull == null) {
       child = const AuthScreen(key: ValueKey('auth'));
     } else {

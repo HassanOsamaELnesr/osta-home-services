@@ -39,7 +39,8 @@ class FirebaseRepository implements OstaRepository {
           phone: u.phoneNumber ?? '',
         );
 
-  AuthFailure _failure(fb.FirebaseAuthException e) => AuthFailure(switch (e.code) {
+  AuthFailure _failure(fb.FirebaseAuthException e) =>
+      AuthFailure(switch (e.code) {
         'user-not-found' ||
         'wrong-password' ||
         'invalid-credential' ||
@@ -80,7 +81,8 @@ class FirebaseRepository implements OstaRepository {
         'email': email.trim(),
         'createdAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
-      return AppUser(uid: cred.user!.uid, name: name.trim(), email: email.trim());
+      return AppUser(
+          uid: cred.user!.uid, name: name.trim(), email: email.trim());
     } on fb.FirebaseAuthException catch (e) {
       throw _failure(e);
     }
@@ -144,10 +146,8 @@ class FirebaseRepository implements OstaRepository {
 
   @override
   Future<Set<String>> takenSlots(String proId) async {
-    final snap = await _db
-        .collection('slots')
-        .where('proId', isEqualTo: proId)
-        .get();
+    final snap =
+        await _db.collection('slots').where('proId', isEqualTo: proId).get();
     return snap.docs.map((d) => d.data()['key'] as String).toSet();
   }
 
@@ -176,7 +176,8 @@ class FirebaseRepository implements OstaRepository {
     await _db.runTransaction((tx) async {
       final s = await tx.get(slotDoc);
       if (s.exists) throw StateError('slot-taken');
-      tx.set(slotDoc, {'proId': r.pro.id, 'key': key, 'bookingId': bookingDoc.id});
+      tx.set(
+          slotDoc, {'proId': r.pro.id, 'key': key, 'bookingId': bookingDoc.id});
       tx.set(bookingDoc, booking.toMap());
     });
     return booking;
@@ -191,7 +192,8 @@ class FirebaseRepository implements OstaRepository {
     if (!b.canCancel) throw StateError('cannot-cancel');
     final batch = _db.batch()
       ..update(doc.reference, {'status': BookingStatus.cancelled.name})
-      ..delete(_db.collection('slots').doc('${b.proId}_${slotKey(b.day, b.slot)}'));
+      ..delete(
+          _db.collection('slots').doc('${b.proId}_${slotKey(b.day, b.slot)}'));
     await batch.commit();
   }
 
@@ -237,7 +239,8 @@ class FirebaseRepository implements OstaRepository {
   }
 
   @override
-  Future<SavedAddress> addAddress(String userId, String label, String line) async {
+  Future<SavedAddress> addAddress(
+      String userId, String label, String line) async {
     final ref = await _db
         .collection('users')
         .doc(userId)

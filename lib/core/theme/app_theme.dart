@@ -36,7 +36,7 @@ abstract final class AppTheme {
     TextStyle body(double size, double height, FontWeight w,
             {Color? color, double tracking = 0}) =>
         TextStyle(
-              fontWeight: w,
+          fontWeight: w,
           fontSize: size,
           height: height * lh / size,
           letterSpacing: arabic ? 0 : tracking,
@@ -160,7 +160,8 @@ class SharedAxisPageTransitionsBuilder extends PageTransitionsBuilder {
     }
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final dir = rtl ? -1.0 : 1.0;
-    final inCurve = CurvedAnimation(parent: animation, curve: Motion.emphasized);
+    final inCurve =
+        CurvedAnimation(parent: animation, curve: Motion.emphasized);
     final outCurve =
         CurvedAnimation(parent: secondaryAnimation, curve: Motion.emphasized);
     return AnimatedBuilder(
@@ -172,7 +173,8 @@ class SharedAxisPageTransitionsBuilder extends PageTransitionsBuilder {
         return Transform.translate(
           offset: Offset(inDx + outDx, 0),
           child: Opacity(
-            opacity: (inCurve.value * (1 - outCurve.value * 0.6)).clamp(0.0, 1.0),
+            opacity:
+                (inCurve.value * (1 - outCurve.value * 0.6)).clamp(0.0, 1.0),
             child: child,
           ),
         );
