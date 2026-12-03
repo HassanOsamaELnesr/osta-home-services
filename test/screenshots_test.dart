@@ -91,7 +91,8 @@ class _TabState extends ConsumerState<_Tab> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => ref.read(shellTabProvider.notifier).state = widget.index);
+    Future.microtask(
+        () => ref.read(shellTabProvider.notifier).state = widget.index);
   }
 
   @override
@@ -115,7 +116,8 @@ Future<void> _shoot(
     home: _Host(child: screen()),
   );
   await settle(tester);
-  await expectLater(find.byKey(_shotKey), matchesGoldenFile('screenshots/$name.png'));
+  await expectLater(
+      find.byKey(_shotKey), matchesGoldenFile('screenshots/$name.png'));
 }
 
 void main() {
@@ -149,8 +151,10 @@ void main() {
     Future<void> snap() async {
       await settle(tester);
       frame++;
-      await expectLater(find.byKey(_shotKey),
-          matchesGoldenFile('screenshots/flow/${frame.toString().padLeft(2, '0')}.png'));
+      await expectLater(
+          find.byKey(_shotKey),
+          matchesGoldenFile(
+              'screenshots/flow/${frame.toString().padLeft(2, '0')}.png'));
     }
 
     await snap();
@@ -160,18 +164,20 @@ void main() {
     await snap();
     await tester.tap(find.byKey(const Key('pro.book')));
     await snap();
-    final day = upcomingDays(testNow).firstWhere((d) => kDailySlots
-        .any((s) => isSlotAvailable(proId: _mahmoud.id, day: d, slot: s, now: testNow)));
-    final slot = kDailySlots.firstWhere(
-        (s) => isSlotAvailable(proId: _mahmoud.id, day: day, slot: s, now: testNow));
+    final day = upcomingDays(testNow).firstWhere((d) => kDailySlots.any((s) =>
+        isSlotAvailable(proId: _mahmoud.id, day: d, slot: s, now: testNow)));
+    final slot = kDailySlots.firstWhere((s) =>
+        isSlotAvailable(proId: _mahmoud.id, day: day, slot: s, now: testNow));
     final h = int.parse(slot.split(':').first);
-    String clock(int h) => '${h % 12 == 0 ? 12 : h % 12} ${h < 12 ? 'AM' : 'PM'}';
+    String clock(int h) =>
+        '${h % 12 == 0 ? 12 : h % 12} ${h < 12 ? 'AM' : 'PM'}';
     final f = find.text('${clock(h)} – ${clock(h + 2)}').first;
     await tester.scrollUntilVisible(
       f,
       250,
       scrollable: find
-          .descendant(of: find.byType(BookingScreen), matching: find.byType(Scrollable))
+          .descendant(
+              of: find.byType(BookingScreen), matching: find.byType(Scrollable))
           .first,
     );
     await tester.tap(f);

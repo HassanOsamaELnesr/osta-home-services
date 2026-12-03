@@ -29,14 +29,16 @@ class CategoryTile extends StatelessWidget {
     return OstaCard(
       onTap: onTap,
       semanticLabel: t.category(category),
-      padding: const EdgeInsetsDirectional.fromSTEB(Space.md, Space.md, Space.md, Space.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+          Space.md, Space.md, Space.md, Space.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(color: tone.$1, borderRadius: Radii.smAll),
+            decoration:
+                BoxDecoration(color: tone.$1, borderRadius: Radii.smAll),
             child: Icon(categoryIcon(category), color: tone.$2, size: 24),
           ),
           const SizedBox(height: Space.md),
@@ -158,14 +160,15 @@ class RatingLine extends StatelessWidget {
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
           child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.star_rounded, size: 17, color: c.accent),
-            const SizedBox(width: 3),
-            Text(pro.rating.toStringAsFixed(1), style: context.text.labelLarge),
-            const SizedBox(width: 4),
-            Text('(${pro.reviewCount})', style: context.text.bodySmall),
-          ],
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.star_rounded, size: 17, color: c.accent),
+              const SizedBox(width: 3),
+              Text(pro.rating.toStringAsFixed(1),
+                  style: context.text.labelLarge),
+              const SizedBox(width: 4),
+              Text('(${pro.reviewCount})', style: context.text.bodySmall),
+            ],
           ),
         ),
       ),
@@ -207,8 +210,8 @@ class ProTile extends StatelessWidget {
                     ),
                     if (pro.verified) ...[
                       const SizedBox(width: 4),
-                      Icon(Icons.verified_rounded, size: 18, color: c.brand,
-                          semanticLabel: t.verified),
+                      Icon(Icons.verified_rounded,
+                          size: 18, color: c.brand, semanticLabel: t.verified),
                     ],
                   ],
                 ),
@@ -242,7 +245,8 @@ class ProTile extends StatelessWidget {
                       ),
                     Text(
                       t.fromPrice(pro.startingPrice),
-                      style: context.text.labelMedium!.copyWith(color: c.inkMuted),
+                      style:
+                          context.text.labelMedium!.copyWith(color: c.inkMuted),
                     ),
                   ],
                 ),
@@ -282,7 +286,9 @@ class StatusPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Dot(color: color, live: status.isActive && status != BookingStatus.requested),
+          _Dot(
+              color: color,
+              live: status.isActive && status != BookingStatus.requested),
           const SizedBox(width: 6),
           Text(
             L10n.of(context).status(status),
@@ -564,7 +570,8 @@ class DayStrip extends StatelessWidget {
       height: 84,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
+        padding:
+            const EdgeInsetsDirectional.symmetric(horizontal: Space.gutter),
         itemCount: days.length,
         separatorBuilder: (_, __) => const SizedBox(width: Space.sm),
         itemBuilder: (context, i) {
@@ -655,7 +662,8 @@ class SlotGrid extends StatelessWidget {
                   button: true,
                   selected: sel,
                   enabled: ok,
-                  label: ok ? t.slotRange(s) : '${t.slotRange(s)}, ${t.slotTaken}',
+                  label:
+                      ok ? t.slotRange(s) : '${t.slotRange(s)}, ${t.slotTaken}',
                   child: ExcludeSemantics(
                     child: Pressable(
                       onTap: ok ? () => onSelect(s) : null,

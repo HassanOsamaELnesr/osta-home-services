@@ -29,7 +29,8 @@ void main() {
 
   testWidgets('onboarding leads to sign in', (tester) async {
     await pumpOsta(tester, onboarded: false);
-    expect(find.text('Vetted pros, not phone numbers on a sticker'), findsOneWidget);
+    expect(find.text('Vetted pros, not phone numbers on a sticker'),
+        findsOneWidget);
     await tester.tap(find.text('Skip'));
     await settle(tester);
     expect(find.text('Welcome back'), findsOneWidget);
@@ -37,7 +38,8 @@ void main() {
 
   testWidgets('wrong password shows a friendly error', (tester) async {
     await pumpOsta(tester);
-    await tester.enterText(find.byKey(const Key('auth.email')), 'demo@demo.com');
+    await tester.enterText(
+        find.byKey(const Key('auth.email')), 'demo@demo.com');
     await tester.enterText(find.byKey(const Key('auth.password')), 'wrong');
     await tester.tap(find.byKey(const Key('auth.submit')));
     await settle(tester);
@@ -80,7 +82,8 @@ void main() {
     expect(find.text('You’re booked'), findsOneWidget);
 
     final bookings = await repo.watchBookings('demo-user').first;
-    final created = bookings.firstWhere((b) => b.proId == pro.id && b.status == BookingStatus.requested);
+    final created = bookings.firstWhere(
+        (b) => b.proId == pro.id && b.status == BookingStatus.requested);
     expect(created.slot, slot);
 
     // Track it, then cancel.
@@ -89,7 +92,8 @@ void main() {
     expect(find.text('Visit details'), findsOneWidget);
     expect(find.text('Waiting for the osta to accept.'), findsWidgets);
 
-    await reveal(tester, find.byKey(const Key('detail.cancel')), BookingDetailScreen);
+    await reveal(
+        tester, find.byKey(const Key('detail.cancel')), BookingDetailScreen);
     await tester.tap(find.byKey(const Key('detail.cancel')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('sheet.confirm')));
@@ -114,7 +118,8 @@ void main() {
     await settle(tester);
     await tester.tap(find.widgetWithText(BookingCard, 'Regular clean'));
     await settle(tester);
-    await reveal(tester, find.byKey(const Key('detail.rate')), BookingDetailScreen);
+    await reveal(
+        tester, find.byKey(const Key('detail.rate')), BookingDetailScreen);
     await tester.tap(find.byKey(const Key('detail.rate')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('rate.star5')));
