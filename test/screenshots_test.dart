@@ -171,7 +171,7 @@ void main() {
     final h = int.parse(slot.split(':').first);
     String clock(int h) =>
         '${h % 12 == 0 ? 12 : h % 12} ${h < 12 ? 'AM' : 'PM'}';
-    final f = find.text('${clock(h)} – ${clock(h + 2)}').first;
+    final f = find.text('${clock(h)} – ${clock(h + 2)}');
     await tester.scrollUntilVisible(
       f,
       250,

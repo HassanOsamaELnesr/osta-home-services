@@ -73,7 +73,7 @@ void main() {
     final slot = kDailySlots.firstWhere(
         (s) => isSlotAvailable(proId: pro.id, day: day, slot: s, now: testNow));
     final slotFinder = find.text(const L10n(false).slotRange(slot));
-    await reveal(tester, slotFinder.first, BookingScreen);
+    await reveal(tester, slotFinder, BookingScreen);
     await tester.tap(slotFinder.first);
     await settle(tester);
 
