@@ -174,7 +174,6 @@ class OstaButton extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: dense ? 48 : 56),
             child: Container(
-              alignment: Alignment.center,
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: dense ? Space.lg : Space.xl,
                 vertical: Space.sm,
