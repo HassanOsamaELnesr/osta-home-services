@@ -26,8 +26,9 @@ Future<void> main() async {
           appId: AppConfig.firebaseAppId,
           messagingSenderId: AppConfig.firebaseSenderId,
           projectId: AppConfig.firebaseProjectId,
-          authDomain:
-              AppConfig.firebaseAuthDomain.isEmpty ? null : AppConfig.firebaseAuthDomain,
+          authDomain: AppConfig.firebaseAuthDomain.isEmpty
+              ? null
+              : AppConfig.firebaseAuthDomain,
           storageBucket: AppConfig.firebaseStorageBucket.isEmpty
               ? null
               : AppConfig.firebaseStorageBucket,
