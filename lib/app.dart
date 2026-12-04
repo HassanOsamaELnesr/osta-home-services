@@ -9,7 +9,10 @@ import 'ui/screens/onboarding_screen.dart';
 import 'ui/screens/shell.dart';
 
 class OstaApp extends ConsumerWidget {
-  const OstaApp({super.key});
+  const OstaApp({super.key, this.home});
+
+  /// Overrides the start screen (used by screenshot mode).
+  final Widget? home;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,7 +31,7 @@ class OstaApp extends ConsumerWidget {
       themeMode: settings.themeMode,
       theme: AppTheme.light(arabic: ar),
       darkTheme: AppTheme.dark(arabic: ar),
-      home: const RootGate(),
+      home: home ?? const RootGate(),
     );
   }
 }
@@ -45,8 +48,7 @@ class RootGate extends ConsumerWidget {
     if (!onboarded) {
       child = const OnboardingScreen(key: ValueKey('onboarding'));
     } else if (auth.isLoading && !auth.hasValue) {
-      child =
-          const ColoredBox(color: Colors.transparent, key: ValueKey('wait'));
+      child = const ColoredBox(color: Colors.transparent, key: ValueKey('wait'));
     } else if (auth.valueOrNull == null) {
       child = const AuthScreen(key: ValueKey('auth'));
     } else {

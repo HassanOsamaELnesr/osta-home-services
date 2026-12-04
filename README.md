@@ -29,8 +29,10 @@ price **before** anyone rings the bell, and follow the visit live.
 
 ## Screenshots
 
-Rendered from the real app by the CI screenshot job (golden tests at 390×844 and
-834×1194, light/dark, English/Arabic) and framed by `tool/frame_screenshots.py`.
+Captured from the real web build in Chromium by the CI screenshot job
+(`tool/shoot_web.mjs`: phone 390×844 @3x and tablet 834×1194 @2x, light/dark,
+English/Arabic) and framed by `tool/frame_screenshots.py`. Any screen can be
+opened directly in the demo, e.g. `?shot=pro&lang=ar&theme=dark`.
 
 | English · light | English · dark |
 |---|---|

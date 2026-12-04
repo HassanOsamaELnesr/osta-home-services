@@ -55,17 +55,30 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: ./tool/bootstrap.sh
-      - name: Render every key screen
-        run: flutter test --tags screenshots --update-goldens
+      - name: Build web demo
+        run: flutter build web --release --dart-define=OSTA_BACKEND=demo
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Install Playwright
+        run: |
+          cd tool
+          npm init -y >/dev/null
+          npm install --no-save playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Capture every key screen from the real web build
+        run: |
+          python3 -m http.server 8080 --directory build/web >/dev/null 2>&1 &
+          sleep 3
+          node tool/shoot_web.mjs http://localhost:8080/ shots
       - name: Frame and build gallery + GIF
         run: |
           pip install --quiet pillow
-          python3 tool/frame_screenshots.py test/screenshots docs
+          python3 tool/frame_screenshots.py shots docs
       - uses: actions/upload-artifact@v4
         with:
           name: screenshots
           path: |
-            test/screenshots
+            shots
             docs
       - name: Commit updated screenshots
         run: |

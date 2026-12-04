@@ -36,3 +36,6 @@ functions/node_modules/
 # Test output
 test/failures/
 test/screenshots/
+shots/
+tool/node_modules/
+tool/package*.json
